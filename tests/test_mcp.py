@@ -62,3 +62,15 @@ def test_stdio_handshake(tmp_path):
                 return {t.name for t in (await s.list_tools()).tools}
 
     assert asyncio.run(run()) == {"list_actions", "validate_workflow", "run_workflow"}
+
+
+def test_tool_errors_carry_the_reason():
+    """mcp 2.x reports only 'Error executing tool X' unless the failure is a ToolError; _safe keeps the real reason visible to clients."""
+    import pytest
+    from localflow.mcp_server import _safe
+
+    def boom():
+        raise PermissionError("/data is outside the authorized directories")
+    with pytest.raises(Exception, match="PermissionError: /data is outside the authorized directories"):
+        _safe(boom)()
+    assert _safe(lambda: 5)() == 5
