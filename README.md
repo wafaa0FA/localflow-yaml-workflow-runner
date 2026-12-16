@@ -96,7 +96,7 @@ Any other stdio MCP client takes the same command and arguments. Use an absolute
 - Dry runs cannot verify steps that depend on simulated changes (reported as `unverified`).
 - `copy_files`/`move_files` preserve relative paths but not every OS-level attribute; no rollback of completed steps if a later one fails.
 - The symlink-escape test is skipped on systems where creating symlinks needs elevated rights (it was skipped on the Windows machine used for development).
-- Tested on Windows 11 / Python 3.13 only; the CI matrix for Linux and macOS has not yet run.
+- Windows drive-letter paths (`C:/...`) are only treated as absolute (and refused) on Windows; on Linux/macOS they are ordinary relative names inside the allowed folder.
 
 ## Tests and benchmark
 ```bash

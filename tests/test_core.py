@@ -108,7 +108,8 @@ def test_conditions_and_vars(tmp_path):
 
 
 # ---------------- safety
-@pytest.mark.parametrize("p", ["../escape.txt", "/etc/passwd-test", "sub/../../escape.txt", "C:/Windows/escape.txt"])
+@pytest.mark.parametrize("p", ["../escape.txt", "/etc/passwd-test", "sub/../../escape.txt",
+                               pytest.param("C:/Windows/escape.txt", marks=pytest.mark.skipif(os.name != "nt", reason="a drive path is only absolute on Windows; elsewhere it is just a relative name inside the root"))])
 def test_paths_outside_root_refused(tmp_path, p):
     base = tmp_path / "root"; base.mkdir()
     r = wf(base, {"steps": [{"action": "write_text", "path": p, "text": "no"}]})
