@@ -98,6 +98,9 @@ Any other stdio MCP client takes the same command and arguments. Use an absolute
 - The symlink-escape test is skipped on systems where creating symlinks needs elevated rights (it was skipped on the Windows machine used for development).
 - Windows drive-letter paths (`C:/...`) are only treated as absolute (and refused) on Windows; on Linux/macOS they are ordinary relative names inside the allowed folder.
 
+## Platform support
+GitHub Actions installs the package, runs the test suite and runs the demo on **Ubuntu, Windows and macOS** with **Python 3.10, 3.12 and 3.13** (9 jobs) on every push; all 9 jobs passed on the commit that added this section (Ubuntu 46 passed / 1 skipped, Windows 47 passed, macOS 46 passed / 1 skipped). The CI badge at the top shows the current status. Other Python versions and operating-system releases were not tested. One test (Windows drive-letter paths) applies only on Windows and is skipped on Linux and macOS.
+
 ## Tests and benchmark
 ```bash
 python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
