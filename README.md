@@ -78,6 +78,7 @@ Tools: `list_actions`, `validate_workflow`, `run_workflow`. `run_workflow` defau
 
 ## Tests and benchmark
 ```bash
+python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
 python -m pytest -q            # 45 tests (+1 skipped on Windows)
 python benchmarks/bench.py --write
 ```
