@@ -5,7 +5,7 @@ A workflow can only use 14 predefined actions (copy, move, zip, hash, assert, wr
 Measured on my machine (Windows 11, Python 3.13):
 - 3,000 generated workflows: all 1,500 valid ones accepted, and all 1,500 with one planted defect (12 kinds, e.g. unknown action, undefined variable, expression injection) rejected
 - 3,000 hostile paths (.., absolute, mixed separators) refused, 0 files created outside the root
-- Copying 10,000 files through a workflow took 4.97 s against 3.59 s for a plain Python loop (about 1.4x)
+- Copying 10,000 files through a workflow took 4.85 s against 3.53 s for a plain Python loop (about 1.4x)
 
 Limits: linear workflows only (no loops or parallelism), no rollback if a later step fails, and the 10 attack shapes in my fuzz test do not prove there is no bypass. I developed it on Windows only, so Linux and macOS CI has not run yet.
 
